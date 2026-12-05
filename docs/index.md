@@ -6,9 +6,10 @@ title: "Build your own cryptography toolkit in Python"
 
 ## Secret Messages and Tamper-Proof Seals
 
-Since ancient times, people have needed to send secret messages. Roman
-generals used the **Caesar cipher** -- shifting each letter by a fixed
-number. "HELLO" shifted by 3 becomes "KHOOR". Only someone who knows
+Since ancient times, people have needed to send secret messages. The
+Roman writer Suetonius tells us Julius Caesar wrote some private letters
+in a code now called the **Caesar cipher** -- shifting each letter by a
+fixed number. "HELLO" shifted by 3 becomes "KHOOR". Only someone who knows
 the shift can read it.
 
 **Cryptography** is the science of keeping information secret and
@@ -56,20 +57,26 @@ public key anyone can verify with -- more on that later.)
 
 ## Our Building Blocks
 
+Read these pages in this order. Each one builds on the one before.
+
 | Concept | Analogy | What It Does |
 |---------|---------|-------------|
-| **Hashing** | Meat grinder | One-way fingerprints (can't reverse) |
-| **Caesar Cipher** | Secret decoder ring | Shift letters to hide a message |
-| **XOR Cipher** | Flip a switch | Fast bit-level encryption |
-| **Key Derivation** | Recipe from simple ingredients | Turn a password into a strong key |
-| **HMAC** | Tamper-evident seal | Prove a message wasn't changed |
-| **Digital Signatures** | Wax seal on a letter | Prove a message came from someone with the shared key and wasn't changed |
+| [Hashing](concepts/hashing.md) | Meat grinder | One-way fingerprints (can't reverse) |
+| [Caesar Cipher](concepts/caesar.md) | Secret decoder ring | Shift letters to hide a message |
+| [XOR Cipher](concepts/xor.md) | Flip a switch | Fast bit-level encryption |
+| [Key Derivation](concepts/key-derivation.md) | Recipe from simple ingredients | Turn a password into a strong key |
+| [HMAC](concepts/hmac.md) | Tamper-evident seal | Prove a message wasn't changed |
+| [Digital Signatures](concepts/signatures.md) | Wax seal on a letter | Prove a message came from someone with the shared key and wasn't changed |
 
 ## Install
 
 ```bash
 pip install fromscratch-pycrypt
 ```
+
+You need Python 3.14 or newer installed first. `pip` is Python's tool for
+installing packages, and it comes with Python. Then type `pycrypt` in a
+terminal to see a short demo of hashing, the Caesar cipher, XOR and HMAC.
 
 Or get the whole series at once with `pip install fromscratch-pystack`. To read the code or run the tests, clone it from [GitHub](https://github.com/robcox2910/pycrypt).
 

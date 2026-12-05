@@ -32,6 +32,10 @@ another envelope:
 3. **Outer envelope:** mix the key with a different mask (`0x5c`), stick
    the inner fingerprint on the end, and hash that.
 
+"Mix" here means [XOR](xor.md) every byte of the key with the mask.
+`0x36` and `0x5c` are just two fixed numbers written in hex (the `0x`
+means "hex number follows").
+
 Why not just hash `key + message`? With hashes like SHA-256, an attacker
 who sees that fingerprint can tack extra text onto the message and work
 out a valid fingerprint for it without knowing the key. The two envelopes
@@ -42,14 +46,16 @@ stop that trick. PyCrypt builds HMAC by hand on top of its own SHA-256.
 ```python
 from pycrypt.hmac import hmac_sign, hmac_verify
 
-# Sign a message.
+# Sign a message. The tag is a 64-character hex string.
 tag = hmac_sign("Transfer $100 to Alice", key="shared_secret")
+print(tag)
+# 8123cb42d3c476b044653527961837445045cf7643fc3587b15a0e656d6fbf38
 
 # Verify it hasn't been tampered with.
-hmac_verify("Transfer $100 to Alice", tag, key="shared_secret")
+print(hmac_verify("Transfer $100 to Alice", tag, key="shared_secret"))
 # True
 
-hmac_verify("Transfer $999 to Eve", tag, key="shared_secret")
+print(hmac_verify("Transfer $999 to Eve", tag, key="shared_secret"))
 # False -- the message was changed!
 ```
 
@@ -66,5 +72,6 @@ hmac_verify("Transfer $999 to Eve", tag, key="shared_secret")
 ## Next Up
 
 HMAC proves a message wasn't changed, but both sides need the same
-key. What if you want to prove who sent it to anyone, even strangers?
-Head to [Digital Signatures](signatures.md).
+key. Real digital signatures go further: anyone at all can check them,
+even strangers. Head to [Digital Signatures](signatures.md) to see
+PyCrypt's simpler shared-key version, and how the real thing differs.
