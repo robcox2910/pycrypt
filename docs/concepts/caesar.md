@@ -1,3 +1,8 @@
+---
+title: "Caesar Cipher: the secret decoder ring"
+description: "How the Caesar cipher shifts each letter along the alphabet, and why trying all 26 shifts breaks it in a blink."
+---
+
 # Caesar Cipher
 
 ## The Secret Decoder Ring
@@ -69,7 +74,7 @@ longer than anyone could wait.
 - `brute_force` gives back all 26 shifts, and one of them is the
   original message.
 
-## Next Up
+## What's Next
 
 The Caesar cipher shifts letters. What if we worked with individual
 **bits** instead? Head to [XOR Cipher](xor.md).
