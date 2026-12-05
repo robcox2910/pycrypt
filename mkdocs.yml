@@ -50,6 +50,7 @@ markdown_extensions:
 
 nav:
   - Home: index.md
+  - "Tutorial: Build Your Own": tutorial.md
   - Caesar Cipher: concepts/caesar.md
   - Hashing: concepts/hashing.md
   - HMAC: concepts/hmac.md
