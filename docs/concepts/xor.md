@@ -26,14 +26,12 @@ flip again to turn it off (decrypt).
 ## How It Works in PyCrypt
 
 ```python
-from pycrypt.xor import xor_encrypt
+from pycrypt.xor import xor_decrypt, xor_encrypt
 
 # Encrypt
 ciphertext = xor_encrypt("Hello!", key="secret")
-# To decrypt, XOR the bytes again:
-from pycrypt.xor import xor_encrypt_bytes
-plaintext_bytes = xor_encrypt_bytes(ciphertext, b"secret")
-plaintext = plaintext_bytes.decode("utf-8")  # "Hello!"
+# To decrypt, XOR the bytes again with the same key:
+plaintext = xor_decrypt(ciphertext, key="secret")  # "Hello!"
 ```
 
 ## Why XOR Matters

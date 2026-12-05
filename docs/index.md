@@ -63,7 +63,7 @@ public key anyone can verify with -- more on that later.)
 | **XOR Cipher** | Flip a switch | Fast bit-level encryption |
 | **Key Derivation** | Recipe from simple ingredients | Turn a password into a strong key |
 | **HMAC** | Tamper-evident seal | Prove a message wasn't changed |
-| **Digital Signatures** | Wax seal on a letter | Prove who sent it |
+| **Digital Signatures** | Wax seal on a letter | Prove a message came from someone with the shared key and wasn't changed |
 
 ## Install
 
