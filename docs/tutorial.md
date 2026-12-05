@@ -30,7 +30,7 @@ some of what you're about to write.
 
 Make a new file called `tiny_crypto.py` and build it up as you go.
 
-## Step 1: The secret decoder ring
+## Step 1: The Secret Decoder Ring
 
 A Caesar cipher moves every letter a fixed number of places along the
 alphabet. With a shift of 3, A becomes D, B becomes E, and so on. When you
@@ -73,7 +73,7 @@ KHOOR ZRUOG
 HELLO WORLD
 ```
 
-## Step 2: Crack it
+## Step 2: Crack It
 
 Caesar only has 26 possible shifts, and a shift of 0 doesn't hide
 anything. A codebreaker can try every one of them in less time than it
@@ -118,7 +118,7 @@ shift 11 gives MEET ME BY THE OLD OAK TREE AT NOON
 Scoring works best on longer messages. A very short one might not have
 enough letters for the right answer to stand out.
 
-## Step 3: A pad you can never crack
+## Step 3: A Pad You Can Never Crack
 
 XOR is a way of mixing two bits. If they're the same, you get 0. If
 they're different, you get 1. Python writes it as `^`, and it works on
@@ -168,7 +168,7 @@ last line, a different pad turns the very same secret into a completely
 different, perfectly sensible message, so a codebreaker who doesn't have
 the pad can't tell which one you sent.
 
-### What goes wrong if you use the pad twice
+### What Goes Wrong If You Use the Pad Twice
 
 Pads are a pain to look after. You need as much key as you have message,
 and both people need a copy, so it's tempting to use the same pad again.
@@ -194,7 +194,7 @@ the 1940s the Soviet Union reused some of its one-time pad pages, and American
 codebreakers in a project called Venona read parts of thousands of
 messages because of it.
 
-## Step 4: One key to lock, another to unlock
+## Step 4: One Key to Lock, Another to Unlock
 
 Every cipher so far uses one key for both jobs, so you have to get the key
 to your friend somehow without anyone seeing. RSA, named after Ron
@@ -257,7 +257,7 @@ like this, RSA is just a fancy letter swap, and the frequency trick from
 Step 2 would crack it. Real RSA adds random padding to each message before
 locking it, so the same message locks differently every time.
 
-## Step 5: Sign it, then break it
+## Step 5: Sign It, Then Break It
 
 Run the keys the other way round and you get a signature. You lock a
 number with your private key, which only you have. Anyone can open it with
@@ -307,7 +307,7 @@ keys use an `n` that's 2048 bits or longer, more than 600 digits, and
 nobody knows a quick way to split a number that size into its primes on
 an ordinary computer. Your toy has none of that protection.
 
-## The whole program
+## The Whole Program
 
 Here's everything together, with a demo at the bottom. Save it as
 `tiny_crypto.py` and run `python tiny_crypto.py`:
@@ -426,7 +426,7 @@ kept its message safe until the pad was used a second time. And the RSA
 keys locked, unlocked and signed, then gave up their private key because
 the numbers were so small.
 
-## Make it better
+## Make It Better
 
 Your toolkit shows the big ideas, but each part has gaps. Here are some
 things to try, with PyCrypt pages that go further:
