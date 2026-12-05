@@ -445,3 +445,13 @@ things to try, with PyCrypt pages that go further:
   [HMAC](concepts/hmac.md) and [digital signatures](concepts/signatures.md).
 
 Or install PyCrypt and compare it with yours: `pip install fromscratch-pycrypt`.
+
+<!-- series:next-tutorial:start -->
+## What's Next
+
+Want to go deeper? The [PyCrypt docs](index.md) explain every idea from this tutorial in more detail and show what the full project can do.
+
+Next tutorial: [PyNet](https://robcox2910.github.io/pynet/tutorial/): you'll build registered mail for computers: numbered packets with checksums and receipts, resent until they all get across a wobbly wire.
+
+Or pick any other tutorial from the [Build It Yourself](https://robcox2910.github.io/tutorials/) page. Each one stands on its own, so you can start wherever you like.
+<!-- series:next-tutorial:end -->
