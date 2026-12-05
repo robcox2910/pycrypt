@@ -25,29 +25,32 @@ If the recomputed signature matches, two things are proven:
 - **Authenticity** -- only someone with the shared key could have made it
 - **Integrity** -- the message hasn't been changed since signing
 
-Real systems like RSA and ECDSA use a **pair** of keys instead: a
-*private* key to sign and a *public* key anyone can verify with, so the
-whole world can check a signature without knowing your secret. That
-needs advanced math we'll learn later -- building it yourself is a
-great exercise to try once you've met modular arithmetic!
+Real systems like RSA and ECDSA (two well-known signature methods) use
+a **pair** of keys instead: a *private* key to sign and a *public* key
+anyone can verify with, so the whole world can check a signature without
+knowing your secret. That needs more maths: modular arithmetic, which
+is sums where the numbers wrap round, like hours on a clock. The
+[tutorial](../tutorial.md) builds tiny toy RSA keys by hand and signs
+with them, if you want a taste.
 
 ## Signatures in PyCrypt
 
 ```python
 import os
+
 from pycrypt.signatures import sign, verify
 
-# Create a shared secret key.
+# Create a shared secret key: 32 random bytes.
 key = os.urandom(32)
 
 # Sign a message with the key.
 signature = sign("I approve this transfer", key)
 
 # Verify with the same key.
-verify("I approve this transfer", signature, key)
+print(verify("I approve this transfer", signature, key))
 # True
 
-verify("I approve a DIFFERENT transfer", signature, key)
+print(verify("I approve a DIFFERENT transfer", signature, key))
 # False -- message was changed!
 ```
 
@@ -62,7 +65,10 @@ verify("I approve a DIFFERENT transfer", signature, key)
 
 ## What's Next?
 
-You've learned every major concept in cryptography! Hashing, the
-Caesar cipher, XOR encryption, key derivation, HMAC authentication,
-and digital signatures. These are the same building blocks that
-protect billions of messages, payments, and connections every day.
+You've met the core ideas of cryptography: hashing, the Caesar cipher,
+XOR encryption, key derivation, HMAC and signatures. Real systems
+combine stronger versions of these same ideas to protect messages,
+payments and websites.
+
+Want to see how PyCrypt checks itself? [Property Testing](../property-testing.md)
+shows how it tests its rules with lots of random inputs.

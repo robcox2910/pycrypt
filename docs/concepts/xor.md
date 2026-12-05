@@ -2,8 +2,11 @@
 
 ## Flipping Switches
 
-XOR is a simple operation: compare two bits. If they're different,
-the result is 1. If they're the same, the result is 0.
+XOR (short for "exclusive or") is a simple operation: compare two
+**bits** (single 0s and 1s, the smallest pieces of computer data). If
+they're different, the result is 1. If they're the same, the result is
+0. Each English letter is stored as a group of eight bits (a **byte**),
+so XOR can work on text one byte at a time.
 
 ```
 0 XOR 0 = 0  (same → 0)
@@ -28,17 +31,27 @@ flip again to turn it off (decrypt).
 ```python
 from pycrypt.xor import xor_decrypt, xor_encrypt
 
-# Encrypt
+# Encrypt: the result is bytes that look like nonsense.
 ciphertext = xor_encrypt("Hello!", key="secret")
-# To decrypt, XOR the bytes again with the same key:
-plaintext = xor_decrypt(ciphertext, key="secret")  # "Hello!"
+print(ciphertext)
+# b';\x00\x0f\x1e\nU'
+
+# To decrypt, XOR the bytes again with the same key.
+plaintext = xor_decrypt(ciphertext, key="secret")
+print(plaintext)
+# Hello!
 ```
+
+The **ciphertext** is the scrambled message, and the **plaintext** is
+the readable one. `\x00` and friends are how Python shows a byte that
+isn't a printable letter.
 
 ## Why XOR Matters
 
-XOR is a building block inside almost all modern encryption. AES, ChaCha20,
-and other real ciphers use XOR at their core. The difference is in how
-they generate the key stream.
+XOR is a building block inside almost all modern encryption. AES (the
+Advanced Encryption Standard) uses XOR to mix the key into the data in
+every round. ChaCha20 makes a long stream of key bytes from a short key
+and XORs that stream with the message.
 
 ## Why Our XOR Is For Learning Only
 
@@ -48,8 +61,9 @@ guess even a little of the message -- most letters start with "Dear" --
 XOR-ing your guess with the secret text reveals that part of the key, and
 because the key repeats, it unlocks the same spots all the way through.
 
-Real ciphers avoid this by generating a key stream that is as long as the
-message and never repeats. That's the clever (and hard) part we skip here.
+Ciphers like ChaCha20 avoid this by generating a key stream that is as
+long as the message and never repeats. That's the clever (and hard) part
+we skip here.
 
 ## What We Test
 

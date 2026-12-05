@@ -51,12 +51,12 @@ markdown_extensions:
 nav:
   - Home: index.md
   - "Tutorial: Build Your Own": tutorial.md
-  - Caesar Cipher: concepts/caesar.md
   - Hashing: concepts/hashing.md
-  - HMAC: concepts/hmac.md
-  - Key Derivation: concepts/key-derivation.md
-  - Digital Signatures: concepts/signatures.md
+  - Caesar Cipher: concepts/caesar.md
   - XOR Cipher: concepts/xor.md
+  - Key Derivation: concepts/key-derivation.md
+  - HMAC: concepts/hmac.md
+  - Digital Signatures: concepts/signatures.md
   - Property Testing: property-testing.md
   # series-nav:start
   - The series:

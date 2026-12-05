@@ -38,11 +38,11 @@ but the same input always gives the same fingerprint.
 from pycrypt.hashing import sha256
 
 # Same input always gives the same hash
-print(sha256("hello"))  # "2cf24dba5fb0a30e..."
-print(sha256("hello"))  # "2cf24dba5fb0a30e..." (identical!)
+print(sha256("hello"))  # 2cf24dba5fb0a30e...
+print(sha256("hello"))  # 2cf24dba5fb0a30e... (identical!)
 
 # Even a tiny change makes a completely different hash
-print(sha256("Hello"))  # "185f8db32271fe25..." (totally different!)
+print(sha256("Hello"))  # 185f8db32271fe25... (totally different!)
 ```
 
 ### Caesar Cipher -- The Secret Decoder Ring
@@ -54,12 +54,12 @@ It wraps around, so Z becomes C.
 from pycrypt.caesar import encrypt, decrypt, brute_force
 
 secret = encrypt("HELLO WORLD", shift=3)
-print(secret)  # "KHOOR ZRUOG"
+print(secret)  # KHOOR ZRUOG
 
 original = decrypt(secret, shift=3)
-print(original)  # "HELLO WORLD"
+print(original)  # HELLO WORLD
 
-# Try all 26 possible shifts to crack it!
+# Try all 26 possible shifts to crack it (shift 3 gives HELLO WORLD)
 for shift, text in brute_force(secret):
     print(f"Shift {shift}: {text}")
 ```
@@ -71,14 +71,14 @@ Real ciphers like AES use XOR inside, but a short repeating key like ours is
 easy to break -- **for learning only**.
 
 ```python
-from pycrypt.xor import xor_encrypt, xor_encrypt_bytes
+from pycrypt.xor import xor_decrypt, xor_encrypt
 
 encrypted = xor_encrypt("secret message", key="mykey")
 print(encrypted)  # looks like random bytes
 
 # Decrypt by XOR-ing again with the same key
-decrypted = xor_encrypt_bytes(encrypted, b"mykey").decode("utf-8")
-print(decrypted)  # "secret message"
+decrypted = xor_decrypt(encrypted, key="mykey")
+print(decrypted)  # secret message
 ```
 
 ### HMAC -- Tamper-Evident Seals
@@ -128,10 +128,10 @@ print(verify("I didn't write this", signature, key))  # False
 ## Quick Start
 
 ```bash
-# Install with uv
-uv add pycrypt
+# Install from PyPI
+pip install fromscratch-pycrypt
 
-# Or install from source
+# Or work on the code (needs uv: https://docs.astral.sh/uv/getting-started/installation/)
 git clone https://github.com/robcox2910/pycrypt.git
 cd pycrypt
 uv sync --all-extras

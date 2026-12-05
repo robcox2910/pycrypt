@@ -77,7 +77,7 @@ twice still gives you what you started with. **A round-trip alone is
 passed by doing nothing**, so each cipher also gets a property that says
 it really scrambles something.
 
-PyCrypt has eight more properties, using the same ideas:
+PyCrypt has twelve more properties, using the same ideas:
 
 | Rule | Test |
 |---|---|
@@ -89,9 +89,13 @@ PyCrypt has eight more properties, using the same ideas:
 | Our HMAC tag is the same one Python's own `hmac` module makes | `test_hmac_tag_matches_standard_library` |
 | A message always passes the check with its own tag | `test_hmac_accepts_its_own_tag` |
 | Sneak anything into a signed message, anywhere, and the check fails | `test_hmac_rejects_tampered_message` |
+| Our SHA-256 gives the same fingerprint as Python's, for any bytes | `test_sha256_matches_hashlib` |
+| Our MD5 gives the same fingerprint as Python's, for any bytes | `test_md5_matches_hashlib` |
+| Our HMAC matches Python's for any key, including keys longer than a block | `test_hmac_bytes_match_standard_library` |
+| Our PBKDF2 matches Python's for any password, salt, round count and length | `test_pbkdf2_matches_hashlib` |
 
-The HMAC one is a **reference check**: instead of a rule, we compare
-against something we already trust (the standard library) that was
+The ones that compare with Python's own code are **reference checks**:
+instead of a rule, we compare against something we already trust (the standard library) that was
 written a completely different way. If we copied our own code to make
 the "right answer", the test could never catch anything.
 

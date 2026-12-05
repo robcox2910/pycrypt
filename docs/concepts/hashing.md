@@ -10,28 +10,33 @@ A **hash function** works the same way for data:
 
 - **One-way** -- you can't reverse a hash to get the original
 - **Deterministic** -- same input always gives the same hash
-- **Avalanche** -- a tiny change in input completely changes the hash
+- **Avalanche** -- a tiny change in input completely changes the hash,
+  like one small push that sets off a whole avalanche of snow
 
 ## What's It Used For?
 
 | Use Case | How Hashing Helps |
 |----------|------------------|
-| **Passwords** | Store the hash, not the password. Check by hashing what the user types. |
+| **Passwords** | Store a slow, salted hash, not the password. Check by hashing what the user types. (See [Key Derivation](key-derivation.md).) |
 | **File integrity** | Hash a downloaded file and compare to the expected hash. |
 | **Git** | Every commit, file, and tree is identified by its hash. |
 | **Digital signatures** | Sign the hash of a message (much faster than signing the whole thing). |
 
 ## SHA-256: The Industry Standard
 
-We use **SHA-256**, which produces a 64-character hex string (256 bits).
-It's what Bitcoin, TLS, and most of the internet uses. PyCrypt writes it
-out by hand in `pycrypt/hashing.py`, so you can read every step.
+We use **SHA-256** (part of the Secure Hash Algorithm 2 family), which
+produces a 64-character hex string (256 bits). Hex, short for
+hexadecimal, writes numbers with the digits 0 to 9 and the letters a to
+f, and a **bit** is a single 0 or 1. SHA-256 is used in Bitcoin, in the
+padlock certificates that websites use, and in many other places.
+PyCrypt writes it out by hand in `pycrypt/hashing.py`, so you can read
+every step.
 
 ```python
 from pycrypt.hashing import sha256
 
-sha256("Hello, world!")
-# "315f5bdb76d078c43b8ac0064e4a0164612b1fce77c869345bfc94c75894edd3"
+print(sha256("Hello, world!"))
+# 315f5bdb76d078c43b8ac0064e4a0164612b1fce77c869345bfc94c75894edd3
 ```
 
 ## How SHA-256 Works Inside
@@ -63,10 +68,13 @@ to read first.
 ```python
 from pycrypt.hashing import md5, sha256_digest
 
-md5("hello")
-# "5d41402abc4b2a76b9719d911017c592"
-sha256_digest(b"abc").hex()
-# "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+print(md5("hello"))
+# 5d41402abc4b2a76b9719d911017c592
+
+# sha256_digest takes bytes (the b"..." means raw bytes, not text) and
+# gives the fingerprint back as bytes. .hex() turns it into hex text.
+print(sha256_digest(b"abc").hex())
+# ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
 ```
 
 ## What We Test
@@ -75,8 +83,9 @@ sha256_digest(b"abc").hex()
 - Different inputs produce different hashes.
 - The hash is exactly 64 hex characters.
 - Even a one-character change produces a completely different hash.
-- SHA-256 and MD5 give the official answers from their standards (NIST
-  and RFC 1321), and match Python's own `hashlib` for any input at all.
+- SHA-256 and MD5 give the official answers from their standards (NIST,
+  the US standards agency, and RFC 1321, the document that defines MD5),
+  and match Python's own `hashlib` for any input at all.
 
 ## Next Up
 

@@ -13,12 +13,15 @@ easily reverse a cake back into flour.
 
 ## Why Not Just Use the Password?
 
-1. **Too short** -- passwords are usually 8-20 characters; keys need
-   to be 32+ bytes.
+1. **Too short** -- passwords are usually 8-20 characters; a key for a
+   modern cipher is usually 16 or 32 bytes that look completely random.
 2. **Too predictable** -- people use common words; keys should look
    random.
 3. **No salt** -- without salt, the same password always produces the
-   same key, making rainbow table attacks easy.
+   same key. An attacker can then work out the hashes of millions of
+   common passwords once, store them in a big lookup table (a **rainbow
+   table** is one clever kind), and look up each stolen hash in a
+   moment.
 
 ## Salt: The Secret Ingredient
 
@@ -33,29 +36,39 @@ password + salt2 → key_B  (different key, same password!)
 
 ## Rounds: Making Guessing Slow
 
-PBKDF2 seals the password and salt with [HMAC](hmac.md), then seals the
+PBKDF2 (Password-Based Key Derivation Function 2) seals the password
+and salt with [HMAC](hmac.md), then seals the
 result again, and again, for many **rounds**, mixing every result
 together. One check takes a moment for you, but someone trying millions
 of guesses has to pay that cost millions of times.
 
 Real systems use hundreds of thousands of rounds (OWASP recommends
 600,000 for PBKDF2-HMAC-SHA256), because they run the hash in fast C
-code. PyCrypt's version is plain Python you can read, which is several
-hundred times slower, so its default is 1,000 rounds. Try 10,000 and you
-can feel the slowness that protects real passwords.
+code. PyCrypt's version is plain Python you can read, which is thousands
+of times slower (about 3,000 times on the computer we measured), so its
+default is 1,000 rounds. That took about half a second there. Try
+`rounds=10_000` and you can feel the slowness that protects real
+passwords.
 
 ## How It Works in PyCrypt
 
 ```python
 from pycrypt.kdf import derive_key
 
-# Derive a 32-byte key from a password.
+# Derive a 32-byte key from a password. A random 16-byte salt is made
+# for you, and handed back so you can store it.
 key, salt = derive_key("pizza123")
+print(len(key), len(salt))
+# 32 16
 
 # Later, derive the same key using the stored salt.
 same_key, _ = derive_key("pizza123", salt=salt)
-assert key == same_key
+print(key == same_key)
+# True
 ```
+
+The salt doesn't need to be secret. Keep it next to the hash or the
+encrypted data, so you can make the same key again.
 
 ## What We Test
 
