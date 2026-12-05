@@ -1,3 +1,8 @@
+---
+title: "Key Derivation: turning a password into a strong key"
+description: "How PBKDF2 mixes a password with salt and many rounds of HMAC to make a long, strong key that is slow to guess."
+---
+
 # Key Derivation
 
 ## From Simple Ingredients to a Gourmet Key
@@ -42,8 +47,9 @@ result again, and again, for many **rounds**, mixing every result
 together. One check takes a moment for you, but someone trying millions
 of guesses has to pay that cost millions of times.
 
-Real systems use hundreds of thousands of rounds (OWASP recommends
-600,000 for PBKDF2-HMAC-SHA256), because they run the hash in fast C
+Real systems use hundreds of thousands of rounds (OWASP, the Open Worldwide
+Application Security Project, a group that publishes security advice,
+recommends 600,000 for PBKDF2-HMAC-SHA256), because they run the hash in fast C
 code. PyCrypt's version is plain Python you can read, which is thousands
 of times slower (about 3,000 times on the computer we measured), so its
 default is 1,000 rounds. That took about half a second there. Try
@@ -79,7 +85,7 @@ encrypted data, so you can make the same key again.
 - Keys match the published PBKDF2-HMAC-SHA256 answers, and Python's own
   `hashlib.pbkdf2_hmac` for any password, salt, round count and length.
 
-## Next Up
+## What's Next
 
 We have a strong key. Now let's use it to prove a message hasn't
 been tampered with. Head to [HMAC](hmac.md).

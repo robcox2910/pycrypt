@@ -1,3 +1,8 @@
+---
+title: "Property testing PyCrypt"
+description: "How PyCrypt checks its ciphers, hashes and seals with Hypothesis: round trips, comparisons with Python's own hashlib and hmac, and a bug the tests found."
+---
+
 # Property Testing (Every Key Opens Its Own Lock)
 
 ## The Robot Locksmith

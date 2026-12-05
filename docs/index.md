@@ -1,10 +1,9 @@
 ---
 title: "Build your own cryptography toolkit in Python"
+description: "How cryptography works, built from scratch in Python: hashing with SHA-256 and MD5, the Caesar and XOR ciphers, key derivation, HMAC and signatures, explained simply."
 ---
 
-# PyCrypt: Build your own cryptography toolkit in Python
-
-## Secret Messages and Tamper-Proof Seals
+# PyCrypt: Build Your Own Cryptography Toolkit in Python
 
 Since ancient times, people have needed to send secret messages. The
 Roman writer Suetonius tells us Julius Caesar wrote some private letters
@@ -22,6 +21,42 @@ card, cryptography is working behind the scenes.
     ciphers and the shared-secret signatures here are easy to break --
     never use them to protect real passwords, messages, or secrets.
     For real projects, use a vetted library like `cryptography`.
+
+## What You'll Learn
+
+- How a hash turns any message into a fingerprint that can't be reversed.
+- How the Caesar cipher hides a message, and how to crack it by trying every key.
+- How XOR scrambles bits, and why a short repeating key is easy to break.
+- How key derivation turns a short password into a long, strong key.
+- How HMAC and signatures prove a message wasn't changed on the way.
+
+## Where to Start
+
+1. Build one yourself first: the [step-by-step tutorial](tutorial.md)
+   has you write a Caesar cipher and crack it, a one-time pad, and toy
+   RSA keys, in about 60 lines of plain Python.
+2. Then read [Hashing](concepts/hashing.md) to learn how fingerprints
+   for data work.
+3. After that, follow the menu in order. Each page builds on the one
+   before.
+
+## Install
+
+You need Python 3.14 or newer. Install PyCrypt with pip, Python's tool
+for installing packages, which comes with Python:
+
+```bash
+pip install fromscratch-pycrypt
+```
+
+Then type `pycrypt` in a terminal to see a short demo of hashing, the
+Caesar cipher, XOR and HMAC.
+
+Or get the whole series at once with `pip install fromscratch-pystack`.
+To read the code or run the tests, clone it from
+[GitHub](https://github.com/robcox2910/pycrypt) and install
+[uv](https://docs.astral.sh/uv/getting-started/installation/), then run
+`uv sync --all-extras` and `uv run pytest`.
 
 ## The Three Big Ideas
 
@@ -68,24 +103,4 @@ Read these pages in this order. Each one builds on the one before.
 | [HMAC](concepts/hmac.md) | Tamper-evident seal | Prove a message wasn't changed |
 | [Digital Signatures](concepts/signatures.md) | Wax seal on a letter | Prove a message came from someone with the shared key and wasn't changed |
 
-## Install
-
-```bash
-pip install fromscratch-pycrypt
-```
-
-You need Python 3.14 or newer installed first. `pip` is Python's tool for
-installing packages, and it comes with Python. Then type `pycrypt` in a
-terminal to see a short demo of hashing, the Caesar cipher, XOR and HMAC.
-
-Or get the whole series at once with `pip install fromscratch-pystack`. To read the code or run the tests, clone it from [GitHub](https://github.com/robcox2910/pycrypt).
-
-## Let's Start!
-
-Want to build one yourself first? The
-[step-by-step tutorial](tutorial.md) has you write a Caesar cipher and
-crack it, a one-time pad, and toy RSA keys, in about 60 lines of plain
-Python.
-
-Or head to [Hashing](concepts/hashing.md) to learn how fingerprints
-for data work.
+This project is part of the [From scratch in Python](https://robcox2910.github.io/) series.

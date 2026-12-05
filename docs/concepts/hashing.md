@@ -1,3 +1,8 @@
+---
+title: "Hashing: one-way fingerprints"
+description: "How a hash function turns any data into a fixed-size fingerprint, how SHA-256 mixes a message inside, and why MD5 is broken."
+---
+
 # Hashing
 
 ## The Meat Grinder
@@ -87,7 +92,7 @@ print(sha256_digest(b"abc").hex())
   the US standards agency, and RFC 1321, the document that defines MD5),
   and match Python's own `hashlib` for any input at all.
 
-## Next Up
+## What's Next
 
 Now that we can fingerprint data, let's learn to hide messages.
 Head to [Caesar Cipher](caesar.md).

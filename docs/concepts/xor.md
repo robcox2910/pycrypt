@@ -1,3 +1,8 @@
+---
+title: "XOR Cipher: flipping switches"
+description: "How XOR flips bits to scramble a message, why doing it twice gets the message back, and why a short repeating key is weak."
+---
+
 # XOR Cipher
 
 ## Flipping Switches
@@ -53,7 +58,7 @@ Advanced Encryption Standard) uses XOR to mix the key into the data in
 every round. ChaCha20 makes a long stream of key bytes from a short key
 and XORs that stream with the message.
 
-## Why Our XOR Is For Learning Only
+## Why Our XOR Is for Learning Only
 
 Our key is short and **repeats**: "key" becomes "keykeykey..." to cover a
 long message. Repeating patterns are a codebreaker's best friend. If you can
@@ -71,7 +76,7 @@ we skip here.
 - Different keys produce different ciphertexts.
 - The key repeats if shorter than the message.
 
-## Next Up
+## What's Next
 
 XOR with a short key that repeats is still weak. We need a way to
 turn a password into a long, strong key. Head to

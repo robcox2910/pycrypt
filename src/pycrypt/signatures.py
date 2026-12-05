@@ -13,7 +13,7 @@ seal. Under the hood we reuse HMAC, so the "seal" really is an HMAC
 tag. Real signature systems like RSA and ECDSA use a *pair* of keys --
 a private one to sign and a public one anyone can verify with -- so
 the whole world can check a signature without knowing your secret.
-That needs advanced math we'll learn later.
+That needs advanced maths we'll learn later.
 
 The key ideas are the same:
 - Only someone with the shared key can create a valid signature

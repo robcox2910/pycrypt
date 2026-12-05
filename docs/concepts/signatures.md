@@ -1,3 +1,8 @@
+---
+title: "Digital Signatures: the shared wax seal"
+description: "How PyCrypt signs and verifies messages with a shared secret key, and how real signatures with public and private keys differ."
+---
+
 # Digital Signatures
 
 !!! warning "For learning, not real security"
@@ -63,7 +68,7 @@ print(verify("I approve a DIFFERENT transfer", signature, key))
 - Signing the same message with the same key is deterministic.
 - The signature really is an HMAC tag (not a homemade hash).
 
-## What's Next?
+## What's Next
 
 You've met the core ideas of cryptography: hashing, the Caesar cipher,
 XOR encryption, key derivation, HMAC and signatures. Real systems
@@ -72,3 +77,5 @@ payments and websites.
 
 Want to see how PyCrypt checks itself? [Property Testing](../property-testing.md)
 shows how it tests its rules with lots of random inputs.
+
+To look back over every page, return to the [home page](../index.md).

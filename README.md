@@ -1,10 +1,13 @@
 # PyCrypt
 
-**An educational cryptography library in plain Python.** Everything is
-built from scratch so you can read it: the classic ciphers (Caesar, XOR)
-and the modern building blocks (SHA-256, MD5, HMAC and PBKDF2). The tests
-check every answer against Python's own `hashlib` and `hmac`, and against
-the official test vectors from each standard.
+Build your own cryptography toolkit, from secret-code ciphers to SHA-256 and HMAC, from scratch in Python.
+
+Part of the [From scratch in Python](https://robcox2910.github.io/) series.
+
+Everything is built from scratch so you can read it: the classic ciphers
+(Caesar, XOR) and the modern building blocks (SHA-256, MD5, HMAC and
+PBKDF2). The tests check every answer against Python's own `hashlib` and
+`hmac`, and against the official test vectors from each standard.
 
 > ⚠️ **For LEARNING, not real security.** The Caesar and XOR ciphers
 > and the homemade-style signatures here are easy to break. Never use
@@ -31,7 +34,7 @@ PyCrypt teaches you how all of this works by building each piece from scratch.
 
 ### Hashing -- One-Way Fingerprints
 
-A hash turns any text into a fixed-size "fingerprint." You can't reverse it,
+A hash turns any text into a fixed-size "fingerprint". You can't reverse it,
 but the same input always gives the same fingerprint.
 
 ```python

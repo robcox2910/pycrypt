@@ -1,3 +1,8 @@
+---
+title: "HMAC: the tamper-evident seal"
+description: "How HMAC combines a message with a secret key to make a tag, and why it seals the message twice instead of hashing key plus message."
+---
+
 # HMAC
 
 ## The Tamper-Evident Seal
@@ -66,10 +71,11 @@ print(hmac_verify("Transfer $999 to Eve", tag, key="shared_secret"))
 - Verification succeeds for unmodified messages.
 - Verification fails for tampered messages.
 - Different keys produce different tags.
-- Tags match the official answers in RFC 4231, and Python's own `hmac`
+- Tags match the official answers in RFC 4231 (the document that lists
+  test answers for HMAC with SHA-256), and Python's own `hmac`
   module for any key and message.
 
-## Next Up
+## What's Next
 
 HMAC proves a message wasn't changed, but both sides need the same
 key. Real digital signatures go further: anyone at all can check them,
